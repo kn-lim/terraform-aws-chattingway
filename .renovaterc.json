@@ -1,0 +1,31 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    "helpers:pinGitHubActionDigestsToSemver",
+    "schedule:weekends"
+  ],
+  "semanticCommits": "enabled",
+  "labels": ["dependencies"],
+  "pre-commit": {
+    "enabled": true
+  },
+  "packageRules": [
+    {
+      "description": "Use fix for module and provider updates, because they change the resources that this module creates, so each one makes a patch release",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["module", "required_provider"],
+      "semanticCommitType": "fix"
+    },
+    {
+      "description": "Use ci for GitHub Actions updates, because they change only the workflows",
+      "matchManagers": ["github-actions"],
+      "semanticCommitType": "ci"
+    },
+    {
+      "description": "Label major updates, because a maintainer must make sure that they do not change the resources or the inputs of this module",
+      "matchUpdateTypes": ["major"],
+      "addLabels": ["breaking"]
+    }
+  ]
+}
