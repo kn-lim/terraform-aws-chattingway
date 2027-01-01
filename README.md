@@ -43,7 +43,7 @@ locals {
 }
 
 module "dreamingway-bot" {
-  source = "github.com/kn-lim/terraform-aws-chattingway?ref=v2.5.0" # x-release-please-version
+  source = "github.com/kn-lim/terraform-aws-chattingway?ref=v2.6.0" # x-release-please-version
 
   # Required
 
