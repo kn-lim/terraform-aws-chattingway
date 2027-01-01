@@ -71,6 +71,12 @@ variable "runtime" {
   default     = "provided.al2023"
 }
 
+variable "ssm_instance_arns" {
+  description = "A list of EC2 instance ARNs that the Task Lambda function can run shell commands on through SSM Run Command"
+  type        = list(string)
+  default     = []
+}
+
 variable "tags" {
   description = "A map of tags to apply to all resources"
   type        = map(string)
